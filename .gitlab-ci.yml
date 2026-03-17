@@ -1,5 +1,6 @@
 stages:
   - quality
+  - build
 
 default:
   image: node:20-alpine
@@ -21,3 +22,15 @@ prettier:
   script:
     - npm ci
     - npm run format:check
+
+cspell:
+  stage: quality
+  script:
+    - npm ci
+    - npm run cspell
+
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
