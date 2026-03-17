@@ -1,7 +1,15 @@
-image: node:20
-
 stages:
   - quality
+
+default:
+  image: node:20-alpine
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+
 eslint:
   stage: quality
   script:
@@ -12,4 +20,4 @@ prettier:
   stage: quality
   script:
     - npm ci
-    - npm run prettier --check
+    - npm run format:check
