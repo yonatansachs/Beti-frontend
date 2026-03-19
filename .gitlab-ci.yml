@@ -10,46 +10,33 @@ default:
       files:
         - package-lock.json
     paths:
-      - node_modules/
-install:
-  stage: quality
-  script:
-    - npm ci
-  artifacts:
-    paths:
-      - node_modules/
+      - .npm/
+    before_script:
+      - npm ci --cache .npm --prefer-offline
 
 eslint:
   stage: quality
   script:
-    - npm ci
     - npm run lint
-  needs: [install]
 
 prettier:
   stage: quality
   script:
-    - npm ci
     - npm run format:check
-  needs: [install]
 
 cspell:
   stage: quality
   script:
-    - npm ci
     - npm run cspell
-  needs: [install]
 
 build:
   stage: build
   script:
-    - npm ci
     - npm run build
-  needs: [install]
+  needs: []
 
 test:
   stage: test
   script:
-    - npm ci
     - npm run test
-  needs: [install]
+  needs: []
