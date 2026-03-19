@@ -11,8 +11,8 @@ default:
         - package-lock.json
     paths:
       - .npm/
-    before_script:
-      - npm ci --cache .npm --prefer-offline
+  before_script:
+    - npm ci --cache .npm --prefer-offline
 
 eslint:
   stage: quality
