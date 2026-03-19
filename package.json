@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=24",
+    "npm": ">=10"
   },
-  "packageManager": "npm@10.8.2",
+  "packageManager": "npm@10",
   "scripts": {
     "test": "jest --passWithNoTests",
     "jest": "ts-jest",

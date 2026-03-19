@@ -7,12 +7,12 @@ The system follows a decoupled Client-Server architecture to ensure the frontend
 
 Frontend (The Client): An application built with React and TypeScript. It uses Vite for optimized building and a Proxy configuration to communicate with the API.
 
-Backend (The Emulator): A containerized CNC API (beti-emulator-cnc-api) that simulates real-world hardware responses and exposes a Swagger/OpenAPI interface for testing.
+The Emulator: A containerized CNC API (beti-emulator-cnc-api) that simulates real-world hardware responses and exposes a Swagger/OpenAPI interface for testing.
 
 📋 Requirements
 Before starting, ensure your environment meets these specifications (as defined in package.json):
 
-Node.js: ^20.0.0 (LTS)
+Node.js: ^24.0.0 (LTS)
 
 Package Manager: npm ^10.0.0
 
