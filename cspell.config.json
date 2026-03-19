@@ -1,0 +1,11 @@
+{
+  "ignoreWords": ["beti", "vite"],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/public/**",
+    "**/assets/**",
+    "**/dist/**",
+    "*.log",
+    "package-lock.json"
+  ]
+}

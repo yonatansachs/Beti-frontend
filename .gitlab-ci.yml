@@ -1,0 +1,42 @@
+stages:
+  - quality
+  - build
+  - test
+
+default:
+  image: node:24-alpine
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+eslint:
+  stage: quality
+  script:
+    - npm run lint
+
+prettier:
+  stage: quality
+  script:
+    - npm run format:check
+
+cspell:
+  stage: quality
+  script:
+    - npm run cspell
+
+build:
+  stage: build
+  script:
+    - npm run build
+  needs: []
+
+test:
+  stage: test
+  script:
+    - npm run test
+  needs: []
