@@ -54,7 +54,7 @@ export function Layout() {
       <AppShell.Aside p="md">
         <Stack gap="md">
           <Text fw={700} size="sm" c="dimmed">
-            Logs and Telemtries
+            Logs and Telemetries
           </Text>
         </Stack>
       </AppShell.Aside>
