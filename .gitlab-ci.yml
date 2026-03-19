@@ -18,28 +18,25 @@ eslint:
   stage: quality
   script:
     - npm run lint
-  needs: [install]
 
 prettier:
   stage: quality
   script:
     - npm run format:check
-  needs: [install]
 
 cspell:
   stage: quality
   script:
     - npm run cspell
-  needs: [install]
 
 build:
   stage: build
   script:
     - npm run build
-  needs: [install]
+  needs: []
 
 test:
   stage: test
   script:
     - npm run test
-  needs: [install]
+  needs: []
