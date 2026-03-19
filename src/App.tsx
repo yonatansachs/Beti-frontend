@@ -1,9 +1,9 @@
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { AppshellAside } from './layout/appshell.aside';
-import { AppshellHeader } from './layout/appshell.header';
-import { AppshellMain } from './layout/appshell.main';
-import { AppshellNavbar } from './layout/appshell.navbar';
+import { AppShellAside } from './layout/appShell.aside';
+import { AppShellHeader } from './layout/appShell.header';
+import { AppShellMain } from './layout/appShell.main';
+import { AppShellNavbar } from './layout/appShell.navbar';
 
 export const App = () => {
   const [opened, { toggle }] = useDisclosure();
@@ -19,13 +19,13 @@ export const App = () => {
       }}
       aside={{ width: 300, breakpoint: 'sm', collapsed: { mobile: !opened } }}
     >
-      <AppshellHeader opened={opened} toggle={toggle} />
+      <AppShellHeader opened={opened} toggle={toggle} />
 
-      <AppshellNavbar />
+      <AppShellNavbar />
 
-      <AppshellMain />
+      <AppShellMain />
 
-      <AppshellAside />
+      <AppShellAside />
     </AppShell>
   );
 };

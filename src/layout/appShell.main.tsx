@@ -7,7 +7,7 @@ import { People } from '../pages/people';
 import { Files } from '../pages/files';
 import { Paper } from '../pages/paper';
 
-export const AppshellMain = () => {
+export const AppShellMain = () => {
   return (
     <AppShell.Main>
       <Routes>

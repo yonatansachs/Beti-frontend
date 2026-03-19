@@ -9,7 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router-dom';
 
-export const AppshellNavbar = () => {
+export const AppShellNavbar = () => {
   const location = useLocation();
   return (
     <AppShell.Navbar p="xs">

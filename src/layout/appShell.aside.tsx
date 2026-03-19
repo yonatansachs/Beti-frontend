@@ -1,6 +1,6 @@
 import { AppShell, Stack, Text } from '@mantine/core';
 
-export const AppshellAside = () => {
+export const AppShellAside = () => {
   return (
     <AppShell.Aside p="md">
       <Stack gap="md">

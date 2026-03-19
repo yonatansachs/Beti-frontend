@@ -1,11 +1,11 @@
 import { AppShell, Burger, Group, Text } from '@mantine/core';
 
-interface AppshellHeaderProps {
+interface AppShellHeaderProps {
   opened: boolean;
   toggle: () => void;
 }
 
-export const AppshellHeader = ({ opened, toggle }: AppshellHeaderProps) => {
+export const AppShellHeader = ({ opened, toggle }: AppShellHeaderProps) => {
   return (
     <AppShell.Header px="md">
       <Group justify="space-between" h="100%">
