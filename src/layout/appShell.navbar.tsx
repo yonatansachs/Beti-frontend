@@ -1,60 +1,37 @@
 import { AppShell, NavLink } from '@mantine/core';
 import {
-  IconRobot,
   IconCar,
+  IconFile,
+  IconRobot,
+  IconSettings,
   IconTrash,
   IconUser,
-  IconSettings,
-  IconFile,
 } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router-dom';
+
+const navData = [
+  { label: "Beti's state", to: '/betis-state', icon: IconRobot },
+  { label: 'Movement', to: '/movement', icon: IconCar },
+  { label: 'Trash', to: '/trash', icon: IconTrash },
+  { label: 'People', to: '/people', icon: IconUser },
+  { label: 'Paper', to: '/paper', icon: IconSettings },
+  { label: 'Files', to: '/files', icon: IconFile },
+];
 
 export const AppShellNavbar = () => {
   const location = useLocation();
   return (
     <AppShell.Navbar p="xs">
-      <NavLink
-        label="Beti's state"
-        leftSection={<IconRobot size={18} />}
-        component={Link}
-        to="/betis-state"
-        active={location.pathname === '/betis-state'}
-      />
-      <NavLink
-        label="Movement"
-        leftSection={<IconCar size={18} />}
-        component={Link}
-        to="/movement"
-        active={location.pathname === '/movement'}
-      />
-      <NavLink
-        label="Trash"
-        leftSection={<IconTrash size={18} />}
-        component={Link}
-        to="/trash"
-        active={location.pathname === '/trash'}
-      />
-      <NavLink
-        label="People"
-        leftSection={<IconUser size={18} />}
-        component={Link}
-        to="/people"
-        active={location.pathname === '/people'}
-      />
-      <NavLink
-        label="Paper"
-        leftSection={<IconSettings size={18} />}
-        component={Link}
-        to="/paper"
-        active={location.pathname === '/paper'}
-      />
-      <NavLink
-        label="Files"
-        leftSection={<IconFile size={18} />}
-        component={Link}
-        to="/files"
-        active={location.pathname === '/files'}
-      />
+      {navData.map((item) => (
+        <NavLink
+          key={item.to}
+          label={item.label}
+          leftSection={<item.icon size={18} />}
+          component={Link}
+          to={item.to}
+          active={location.pathname === item.to}
+        />
+      ))}
     </AppShell.Navbar>
   );
 };
