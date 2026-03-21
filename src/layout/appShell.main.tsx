@@ -1,11 +1,11 @@
 import { AppShell } from '@mantine/core';
-import { Routes, Route } from 'react-router-dom';
-import { State } from '../pages/state';
-import { Movement } from '../pages/movement';
-import { Trash } from '../pages/trash';
-import { People } from '../pages/people';
+import { Route, Routes } from 'react-router-dom';
 import { Files } from '../pages/files';
+import { Movement } from '../pages/movement';
 import { Paper } from '../pages/paper';
+import { People } from '../pages/people';
+import { State } from '../pages/state';
+import { Trash } from '../pages/trash';
 
 export const AppShellMain = () => {
   return (

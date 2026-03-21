@@ -4,8 +4,7 @@ interface AppShellHeaderProps {
   opened: boolean;
   toggle: () => void;
 }
-
-export const AppShellHeader = ({ opened, toggle }: AppShellHeaderProps) => {
+export const AppShellHeader: React.FC<AppShellHeaderProps> = ({ opened, toggle }) => {
   return (
     <AppShell.Header px="md">
       <Group justify="space-between" h="100%">
