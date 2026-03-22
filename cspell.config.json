@@ -1,5 +1,5 @@
 {
-  "ignoreWords": ["beti", "vite", "tabler", "betis"],
+  "ignoreWords": ["beti", "vite", "tabler", "betis","codegen"],
   "ignorePaths": [
     "**/node_modules/**",
     "**/public/**",
