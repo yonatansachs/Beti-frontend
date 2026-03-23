@@ -1,13 +1,5 @@
-import { AppShell, Stack, Text } from '@mantine/core';
+import { PageLayout } from './page-layout';
 
 export const People = () => {
-  return (
-    <AppShell.Main>
-      <Stack gap="xl">
-        <Text size="xl" fw={700}>
-          People Page
-        </Text>
-      </Stack>
-    </AppShell.Main>
-  );
+  return <PageLayout title="People Page"></PageLayout>;
 };

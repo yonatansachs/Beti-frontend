@@ -1,13 +1,5 @@
-import { AppShell, Stack, Text } from '@mantine/core';
+import { PageLayout } from './page-layout';
 
 export const Trash = () => {
-  return (
-    <AppShell.Main>
-      <Stack gap="xl">
-        <Text size="xl" fw={700}>
-          Trash Page
-        </Text>
-      </Stack>
-    </AppShell.Main>
-  );
+  return <PageLayout title="Trash Page"></PageLayout>;
 };

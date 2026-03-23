@@ -1,13 +1,5 @@
-import { AppShell, Stack, Text } from '@mantine/core';
+import { PageLayout } from './page-layout';
 
 export const Movement = () => {
-  return (
-    <AppShell.Main>
-      <Stack gap="m">
-        <Text size="xl" fw={700}>
-          Movement Page
-        </Text>
-      </Stack>
-    </AppShell.Main>
-  );
+  return <PageLayout title="Movement Page"></PageLayout>;
 };
