@@ -1,19 +1,19 @@
 import { AppShell, NavLink } from '@mantine/core';
 import { Link, useLocation } from 'react-router-dom';
-import { ICON_SIZE, navData } from '../consts';
+import { NAV_DATA } from '../consts';
 
 export const AppShellNavbar = () => {
   const location = useLocation();
   return (
     <AppShell.Navbar p="xs">
-      {navData.map(({ To, Label, Icon }) => (
+      {NAV_DATA.map(({ to, label, icon: Icon }) => (
         <NavLink
-          key={To}
-          label={Label}
-          leftSection={<Icon size={ICON_SIZE} />}
+          key={to}
+          label={label}
+          leftSection={<Icon />}
           component={Link}
-          to={To}
-          active={location.pathname === To}
+          to={to}
+          active={location.pathname === to}
         />
       ))}
     </AppShell.Navbar>

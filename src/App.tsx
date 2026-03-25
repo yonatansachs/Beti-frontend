@@ -1,9 +1,9 @@
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { AppShellAside } from './layout/appShell-aside';
-import { AppShellHeader } from './layout/appShell-header';
-import { AppShellMain } from './layout/appShell-main';
-import { AppShellNavbar } from './layout/appShell-navbar';
+import { AppShellAside } from './layout/aside';
+import { AppShellHeader } from './layout/header';
+import { AppShellMain } from './layout/main';
+import { AppShellNavbar } from './layout/navbar';
 
 export const App: React.FC = () => {
   const [opened, { toggle }] = useDisclosure();

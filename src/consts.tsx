@@ -14,13 +14,23 @@ import { Trash } from './pages/trash';
 import { Paper } from './pages/paper';
 import type { NavItem } from './types';
 
-export const navData: NavItem[] = [
-  { Label: "Beti's state", To: '/betis-state', Icon: IconRobot, Component: <State /> },
-  { Label: 'Movement', To: '/movement', Icon: IconCar, Component: <Movement /> },
-  { Label: 'Trash', To: '/trash', Icon: IconTrash, Component: <Trash /> },
-  { Label: 'People', To: '/people', Icon: IconUser, Component: <People /> },
-  { Label: 'Paper', To: '/paper', Icon: IconSettings, Component: <Paper /> },
-  { Label: 'Files', To: '/files', Icon: IconFile, Component: <Files /> },
+export const NAV_DATA: NavItem[] = [
+  {
+    label: "Beti's state",
+    to: '/betis-state',
+    icon: () => <IconRobot size={18} />,
+    component: <State />,
+  },
+  {
+    label: 'Movement',
+    to: '/movement',
+    icon: () => <IconCar size={18} />,
+    component: <Movement />,
+  },
+  { label: 'Trash', to: '/trash', icon: () => <IconTrash size={18} />, component: <Trash /> },
+  { label: 'People', to: '/people', icon: () => <IconUser size={18} />, component: <People /> },
+  { label: 'Paper', to: '/paper', icon: () => <IconSettings size={18} />, component: <Paper /> },
+  { label: 'Files', to: '/files', icon: () => <IconFile size={18} />, component: <Files /> },
 ];
 
 export const ICON_SIZE = 18;
