@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-export const emptySliceApi = createApi({
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3002/' }),
+export const generatedpi = createApi({
+  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_API_BASE_URL }),
   endpoints: () => ({}),
 });

@@ -1,8 +1,8 @@
 /** @type {import('@rtk-query/codegen-openapi').ConfigFile} */
 const config = {
-  schemaFile: 'schema-json.json',
+  schemaFile: './server/schema-json.json',
   apiFile: './api.ts',
-  apiImport: 'emptySliceApi',
+  apiImport: 'generatedApi',
   outputFile: './generatedApi.ts',
   hooks: true,
 };

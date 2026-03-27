@@ -18,7 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "cspell": "cspell '**/*'",
-    "generateApi": "rtk-query-codegen-openapi src/api/openapi-config.cjs"
+    "generate-api": "rtk-query-codegen-openapi src/api/openapi-config.cjs"
   },
   "dependencies": {
     "@mantine/core": "^8.3.18",

@@ -1,4 +1,4 @@
-import { emptySliceApi as api } from './api';
+import { generatedpi as api } from './api';
 const injectedRtkApi = api.injectEndpoints({
   endpoints: (build) => ({
     postConnectionConnect: build.mutation<
