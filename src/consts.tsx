@@ -18,19 +18,34 @@ export const NAV_DATA: NavItem[] = [
   {
     label: "Beti's state",
     to: '/betis-state',
-    icon: () => <IconRobot size={18} />,
+    icon: () => <IconRobot size={ICON_SIZE} />,
     component: <State />,
   },
   {
     label: 'Movement',
     to: '/movement',
-    icon: () => <IconCar size={18} />,
+    icon: () => <IconCar size={ICON_SIZE} />,
     component: <Movement />,
   },
-  { label: 'Trash', to: '/trash', icon: () => <IconTrash size={18} />, component: <Trash /> },
-  { label: 'People', to: '/people', icon: () => <IconUser size={18} />, component: <People /> },
-  { label: 'Paper', to: '/paper', icon: () => <IconSettings size={18} />, component: <Paper /> },
-  { label: 'Files', to: '/files', icon: () => <IconFile size={18} />, component: <Files /> },
+  {
+    label: 'Trash',
+    to: '/trash',
+    icon: () => <IconTrash size={ICON_SIZE} />,
+    component: <Trash />,
+  },
+  {
+    label: 'People',
+    to: '/people',
+    icon: () => <IconUser size={ICON_SIZE} />,
+    component: <People />,
+  },
+  {
+    label: 'Paper',
+    to: '/paper',
+    icon: () => <IconSettings size={ICON_SIZE} />,
+    component: <Paper />,
+  },
+  { label: 'Files', to: '/files', icon: () => <IconFile size={ICON_SIZE} />, component: <Files /> },
 ];
 
 export const ICON_SIZE = 18;

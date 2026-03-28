@@ -6,8 +6,3 @@ export interface NavItem {
   icon: FC;
   component: ReactNode;
 }
-
-export interface PageLayoutProps {
-  title: string;
-  children?: ReactNode;
-}
