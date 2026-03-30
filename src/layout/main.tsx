@@ -6,8 +6,8 @@ export const AppShellMain = () => {
   return (
     <AppShell.Main>
       <Routes>
-        {NAV_DATA.map(({ component: Component, to: To }) => {
-          return <Route key={To} path={To} element={Component} />;
+        {NAV_DATA.map(({ component, to }) => {
+          return <Route key={to} path={to} element={component} />;
         })}
         <Route path="*" element={<Navigate to="/betis-state" replace />} />
       </Routes>

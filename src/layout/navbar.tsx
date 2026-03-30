@@ -6,11 +6,11 @@ export const AppShellNavbar = () => {
   const location = useLocation();
   return (
     <AppShell.Navbar p="xs">
-      {NAV_DATA.map(({ to, label, icon: Icon }) => (
+      {NAV_DATA.map(({ to, label, navIcon }) => (
         <NavLink
           key={to}
           label={label}
-          leftSection={<Icon />}
+          leftSection={navIcon}
           component={Link}
           to={to}
           active={location.pathname === to}

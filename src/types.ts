@@ -1,8 +1,8 @@
-import type { FC, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export interface NavItem {
   label: string;
   to: string;
-  icon: FC;
+  navIcon: ReactNode;
   component: ReactNode;
 }
