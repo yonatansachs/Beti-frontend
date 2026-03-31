@@ -1,0 +1,450 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "iRobot Emulator CNC API",
+    "version": "0.1.0",
+    "description": "CNC API for controlling the Beti emulator. Helpful notes for coworkers:\n\n* If you run the emulator natively on your Windows desktop (Electron), start it so it\n  listens on port 3000. The API container can reach the host at the special\n  hostname `host.docker.internal` (the provided `docker-compose.yml` maps that\n  name to the host gateway).\n* From the client you do NOT need to type host/port. Call `POST /connection/connect`\n  with an empty body to let the server auto-detect (it will use `EMULATOR_HOST` / `EMULATOR_PORT`\n  or fall back to `host.docker.internal:3000`). If you prefer you can call\n  `POST /connection/setConnectionDetails` with an explicit `host`/`port`.\n* If the API cannot reach your emulator, check:\n  - that the emulator is listening (bind to `0.0.0.0` or allow Docker to reach it),\n  - Windows Firewall permits incoming connections on the port, and\n  - your compose file contains `extra_hosts: [\"host.docker.internal:host-gateway\"]`.\n"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3002"
+    }
+  ],
+  "paths": {
+    "/connection/connect": {
+      "post": {
+        "summary": "Connect to emulator",
+        "description": "Establish a TCP connection from the CNC API to the emulator.\n\n- Call without a body to let the API auto-detect the emulator host/port.\n- On Windows Docker Desktop the API will resolve `host.docker.internal` to the host gateway.\n- Alternatively provide `{\"host\":\"<ip-or-host>\",\"port\":3000}` to force a target.\n",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionDetails"
+              },
+              "examples": {
+                "autodetect": {
+                  "summary": "Let the server pick the host (recommended)",
+                  "value": {}
+                },
+                "host-docker": {
+                  "summary": "Explicit host.docker.internal example",
+                  "value": {
+                    "host": "host.docker.internal",
+                    "port": 3000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Connected. Returns the resolved connection status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connection/disconnect": {
+      "post": {
+        "summary": "Disconnect from emulator",
+        "responses": {
+          "200": {
+            "description": "disconnected"
+          }
+        }
+      }
+    },
+    "/connection/setConnectionDetails": {
+      "post": {
+        "summary": "Set connection details (and reconnect)",
+        "description": "Replace the API's connection target and (re)connect immediately. If you pass\nan empty body the server will use configured defaults (environment variables\nor `host.docker.internal:3000`).\n",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionDetails"
+              },
+              "examples": {
+                "explicit": {
+                  "value": {
+                    "host": "192.168.1.42",
+                    "port": 3000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK — returns the new connection status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commands": {
+      "post": {
+        "summary": "Send a command to the emulator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "command sent"
+          }
+        }
+      }
+    },
+    "/connection/status": {
+      "get": {
+        "summary": "Get current connection status",
+        "responses": {
+          "200": {
+            "description": "connection status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConnectionDetails": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          }
+        }
+      },
+      "MoveToPositionParams": {
+        "type": "object",
+        "required": ["x", "y"],
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        }
+      },
+      "MutePositionTelemetryParams": {
+        "type": "object",
+        "required": ["mute"],
+        "properties": {
+          "mute": {
+            "type": "integer",
+            "enum": [0, 1]
+          }
+        }
+      },
+      "GetFileChunkParams": {
+        "type": "object",
+        "required": ["fileName", "offset", "size"],
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          }
+        }
+      },
+      "DeleteFileParams": {
+        "type": "object",
+        "required": ["fileName"],
+        "properties": {
+          "fileName": {
+            "type": "string"
+          }
+        }
+      },
+      "DebugSpawnPersonParams": {
+        "type": "object",
+        "required": ["x", "y"],
+        "properties": {
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        }
+      },
+      "DebugDropPaperParams": {
+        "type": "object",
+        "required": ["x", "y", "type", "sizeKB", "title"],
+        "properties": {
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "integer",
+            "enum": [0, 1, 2]
+          },
+          "sizeKB": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "DebugSetScanProgressParams": {
+        "type": "object",
+        "required": ["paperId", "progress"],
+        "properties": {
+          "paperId": {
+            "type": "integer"
+          },
+          "progress": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "DebugMovePersonParams": {
+        "type": "object",
+        "required": ["personId", "x", "y"],
+        "properties": {
+          "personId": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        }
+      },
+      "DebugSetBatteryParams": {
+        "type": "object",
+        "required": ["level"],
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "DebugCreateFileParams": {
+        "type": "object",
+        "required": ["name", "content"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+      "CommandRequest": {
+        "type": "object",
+        "required": ["command", "params"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "GET_POS",
+              "MOVE_UP",
+              "MOVE_DOWN",
+              "MOVE_LEFT",
+              "MOVE_RIGHT",
+              "MOVE_TO_POSITION",
+              "MUTE_POSITION_TELEMETRY",
+              "GET_BATTERY",
+              "GET_STATE",
+              "START_CLEAN",
+              "STOP_CLEAN",
+              "DOCK",
+              "GET_TRASH_COUNT",
+              "GET_TRASH_POS",
+              "GET_PEOPLE_COUNT",
+              "GET_PEOPLE_POS",
+              "GET_PAPER_POS",
+              "SCAN_PAPER",
+              "GET_PAPER_INFO",
+              "GET_PAPER_COUNT",
+              "GET_FILES_INFO",
+              "GET_FILE_CHUNK",
+              "DELETE_FILE",
+              "GET_FILE_INFO",
+              "DEBUG_SPAWN_PERSON",
+              "DEBUG_DROP_PAPER",
+              "DEBUG_SET_SCAN_PROGRESS",
+              "DEBUG_CLEAR_PAPERS",
+              "DEBUG_MOVE_PERSON",
+              "DEBUG_SET_BATTERY",
+              "DEBUG_CLEAN_TRASH_AT",
+              "DEBUG_SPAWN_TRASH",
+              "DEBUG_SET_PERSON_LIFETIME",
+              "DEBUG_SPAWN_PERSON_AT",
+              "DEBUG_CLEAR_PEOPLE",
+              "DEBUG_CLEAR_TRASH",
+              "DEBUG_SET_MAD_THRESHOLD",
+              "DEBUG_CREATE_FILE",
+              "DEBUG_RESET_ROBOT"
+            ]
+          },
+          "params": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveToPositionParams"
+              },
+              {
+                "$ref": "#/components/schemas/MutePositionTelemetryParams"
+              },
+              {
+                "$ref": "#/components/schemas/GetFileChunkParams"
+              },
+              {
+                "$ref": "#/components/schemas/DeleteFileParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugSpawnPersonParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugDropPaperParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugSetScanProgressParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugMovePersonParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugSetBatteryParams"
+              },
+              {
+                "$ref": "#/components/schemas/DebugCreateFileParams"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "command"
+            }
+          }
+        }
+      },
+      "ConnectionStatus": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "isConnected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WsMessageType": {
+        "type": "string",
+        "enum": ["telemetry", "command_sent", "connection"]
+      },
+      "WsTelemetryMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WsMessageType"
+          },
+          "payload": {
+            "type": "object",
+            "description": "Telemetry envelope (see Telemetry schemas)"
+          }
+        }
+      },
+      "WsCommandSentMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WsMessageType"
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "WsConnectionMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WsMessageType"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ConnectionStatus"
+          }
+        }
+      },
+      "WsMessage": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WsTelemetryMessage"
+          },
+          {
+            "$ref": "#/components/schemas/WsCommandSentMessage"
+          },
+          {
+            "$ref": "#/components/schemas/WsConnectionMessage"
+          }
+        ]
+      }
+    }
+  }
+}
