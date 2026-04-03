@@ -1,5 +1,5 @@
 import { AppShell, Burger, Group, Text } from '@mantine/core';
-import { ConnectionButton } from '../components/connection';
+import { ConnectionButton } from '../components/connection/connection-button';
 
 interface AppShellHeaderProps {
   opened: boolean;
