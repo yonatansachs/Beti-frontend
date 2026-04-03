@@ -5,5 +5,5 @@ export const generatedApi = createApi({
   endpoints: () => ({}),
   refetchOnFocus: true,
   refetchOnReconnect: true,
-  tagTypes: ['Movement', 'State', 'Trash', 'Paper', 'People', 'Files'],
+  tagTypes: ['Movement', 'State', 'Trash', 'Paper', 'People', 'Files', 'Connection'],
 });

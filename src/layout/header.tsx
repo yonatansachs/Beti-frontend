@@ -1,4 +1,5 @@
 import { AppShell, Burger, Group, Text } from '@mantine/core';
+import { ConnectionButton } from '../components/connection/connection-button';
 
 interface AppShellHeaderProps {
   opened: boolean;
@@ -13,6 +14,7 @@ export const AppShellHeader: React.FC<AppShellHeaderProps> = ({ opened, toggle }
           <Text fw={800} size="lg" style={{ letterSpacing: '1px' }}>
             BETI
           </Text>
+          <ConnectionButton />
         </Group>
       </Group>
     </AppShell.Header>
